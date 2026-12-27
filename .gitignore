@@ -1,0 +1,28 @@
+###> docker ###
+.docker/data/*
+###< docker ###
+
+
+###> symfony/framework-bundle ###
+/.env
+#/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/web-server-bundle ###
+/.web-server-pid
+###< symfony/web-server-bundle ###
+
+/.idea/
+nbproject/
+nbproject/*
+nbproject/*.*
+###> phpstan/phpstan ###
+phpstan.neon
+###< phpstan/phpstan ###
+
+###> local backups and dumps ###
+/db.sql
+/*.tar.gz
+###< local backups and dumps ###

@@ -1,0 +1,47 @@
+services:
+    apache:
+        build: .docker/apache
+        container_name: sf4_apache
+        ports:
+          - 8000:80
+        volumes:
+          - .docker/config/vhosts:/etc/apache2/sites-enabled
+          - .:/home/wwwroot/sf4
+        depends_on:
+          - php
+        environment:
+          XDEBUG_CONFIG: remote.host=host.docker.internal
+
+    mysql:
+        image: mysql:5.7
+        container_name: sf4_mysql
+        ports:
+            - 3307:3306
+        command: --default-authentication-plugin=mysql_native_password
+        volumes:
+            - .docker/data/db:/var/lib/mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: sf4
+            MYSQL_USER: sf4
+            MYSQL_PASSWORD: sf4
+
+    php:
+        build: .docker/php
+        container_name: sf4_php
+        volumes:
+          - .:/home/wwwroot/sf4
+          - .docker/php/php.ini:/usr/local/etc/php/php.ini
+        environment:
+          - XDEBUG_CONFIG=client_host=192.168.1.8
+          - PHP_IDE_CONFIG=serverName=localhost
+        depends_on:
+          - mysql
+
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin
+        container_name: sf4_phpmyadmin
+        ports:
+            - 8080:80
+        links:
+            - mysql

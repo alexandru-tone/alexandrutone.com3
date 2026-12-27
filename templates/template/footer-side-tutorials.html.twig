@@ -1,0 +1,13 @@
+<div class="side-sticky">
+    <div class="side-panel">
+        <p class="side-title">Filter by tag</p>
+        {% block stickyTopTags %}
+            {{ include('template/sticky-top-tags.html.twig') }}
+        {% endblock %}
+    </div>
+    <div class="side-panel">
+        {% block stickyTopLinks %}
+            {{ include('template/sticky-top-links.html.twig') }}
+        {% endblock %}
+    </div>
+</div>

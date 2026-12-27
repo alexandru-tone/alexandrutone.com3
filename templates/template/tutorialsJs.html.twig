@@ -1,0 +1,106 @@
+<script>
+    $(document).ready(function(){
+        var tags = {
+            javascript: false,
+            php: false,
+            mysql: false,
+            linux: false,
+            python: false
+        };
+        var tutorials = [];   // ids already on the page (as strings)
+        $('.tutorials').each(function(){
+            tutorials.push(String($(this).attr('id')));
+        });
+        var search = $('#search').val();
+        var loading = false;
+        var noNewContent = false;
+
+        function readTags()
+        {
+            $('.tags').each(function(){
+                tags[$(this).attr('id')] = $(this).prop('checked');
+            });
+        }
+
+        // Show an item if no tag is selected, or if it has at least one selected tag.
+        function applyFilter()
+        {
+            var selected = $.grep(Object.keys(tags), function(tag){ return tags[tag]; });
+            $('#tutorials > .jumbotron').not('.temporaryJumbotron').each(function(){
+                var $item = $(this);
+                var visible = selected.length === 0;
+                $.each(selected, function(i, tag){
+                    if ($item.hasClass(tag)) { visible = true; }
+                });
+                $item.toggle(visible);
+            });
+        }
+
+        function newTutorial(data)
+        {
+            var response = '<div class="tutorials jumbotron ';
+            $.each(tags, function(tag){
+                if (data[tag] == true) { response += tag + ' '; }
+            });
+            response += '" style="min-height: 222px;" id="' + data.id + '">'
+                + data.title + '<pre>' + data.tutorial + '</pre></div>';
+            return response;
+        }
+
+        function loadingJumbotron()
+        {
+            return '<div class="temporaryJumbotron" style="min-height: 222px;"><img src = "media/images/giphy.webp"></div>';
+        }
+
+        // True when the bottom of the page is (almost) visible, i.e. more content is needed.
+        function nearBottom()
+        {
+            return $(window).scrollTop() + $(window).height() >= $(document).height() - 150;
+        }
+
+        // Load one tutorial, then keep going until the page is filled or the server has no more.
+        function fillPage()
+        {
+            if (loading || noNewContent || !nearBottom()) {
+                return;
+            }
+            loading = true;
+            $("#tutorials").append(loadingJumbotron());
+            $.ajax({
+                type: 'POST',
+                dataType: 'json',
+                url: '/getOne',
+                data: {tags: tags, search: search, tutorialIds: tutorials},
+                success: function (data) {
+                    $('.temporaryJumbotron').remove();
+                    if (data && data.id && tutorials.indexOf(String(data.id)) === -1) {
+                        tutorials.push(String(data.id));
+                        $("#tutorials").append(newTutorial(data));
+                    } else {
+                        noNewContent = true;
+                    }
+                    loading = false;
+                    fillPage();
+                },
+                error: function () {
+                    $('.temporaryJumbotron').remove();
+                    loading = false;
+                    noNewContent = true;
+                }
+            });
+        }
+
+        $(window).on('scroll resize', fillPage);
+
+        $('.tags').on('click change', function(){
+            readTags();
+            applyFilter();
+            noNewContent = false;
+            fillPage();
+        });
+
+        readTags();
+        applyFilter();
+        fillPage();
+    });
+</script>

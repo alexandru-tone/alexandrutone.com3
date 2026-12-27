@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% block title %}Alexandru Tone - Tutorials{% endblock %}
+{% block page_keywords %}
+    {{ parent() }}
+    tutorials
+{% endblock %}
+{% block page_description %}
+    {{ parent() }}
+    Tutorials
+{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+    {{ parent() }}
+    {% block linksAndTags %}
+    {% endblock %}
+    <link type="text/css" href="/media/css/linksAndTags.css" rel="stylesheet" />
+    {% block footerSide %}
+    {% endblock %}
+    <div class="col-md-2">
+        {{ include('template/footer-side-tutorials.html.twig') }}
+    </div>
+    <div id="tutorials" class="col-md-10 scrollit">
+        {% for tutorial in tutorials %}
+            <div class="tutorials jumbotron
+                {% if tutorial.javascript == true  %} javascript {% endif %}
+                {% if tutorial.php == true  %} php {% endif %}
+                {% if tutorial.mysql == true  %} mysql {% endif %}
+                {% if tutorial.linux == true  %} linux {% endif %}
+                {% if tutorial.python == true  %} python {% endif %}
+            " style="min-height: 222px;" id="{{ tutorial.id }}">
+                    {{ tutorial.title }}
+                <pre>{{ tutorial.tutorial|raw }}</pre>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    {{ include('template/tutorialsJs.html.twig') }}
+{% endblock %}

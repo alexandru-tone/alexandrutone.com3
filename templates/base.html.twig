@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <meta name="keywords" content="
+            {% block page_keywords %}
+                web, developer, designer, mobile, sites, mobile sites, applications, web applications,
+                e-commerce, e-commerce sites, web designer, web developer
+            {% endblock %}
+        " >
+        <meta name="description" content="
+            {% block page_description %}
+                Awesome web applications, e-commerce sites and mobile sites
+            {% endblock %}
+        " >
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        {% block stylesheets %}
+            {{ include('template/head.html.twig') }}
+        {% endblock %}
+    </head>
+    <body>
+        {% block navbar %}
+            {{ include('template/navbar.html.twig') }}
+        {% endblock %}
+        <div class="container">
+            <div class="row">
+                {% block body %}
+                    {% block linksAndTags %}
+                        <link type="text/css" href="/media/css/linksAndTags.css" rel="stylesheet" />
+                    {% endblock %}
+                    {% block footerSide %}
+                        <div class="col-md-2">
+                            {{ include('template/footer-side.html.twig') }}
+                        </div>
+                    {% endblock %}
+                {% endblock %}
+            </div>
+            {% block javascripts %}
+                {{ include('template/javascripts.html.twig') }}
+            {% endblock %}
+        </div>
+    </body>
+</html>

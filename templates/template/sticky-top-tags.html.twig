@@ -1,0 +1,50 @@
+<div class="sticky-top-tags">
+    <span class="topOrSide">
+        <input type="checkbox" class="tags" name="javascript" id="javascript"
+           {% if app.request.query.get('javascript')
+            and app.request.query.get('javascript') == 'true'%}
+                checked="checked"
+            {% endif %}
+        />
+        <label for="javascript">javascript</label>
+    </span>
+    <span class="topOrSide">
+        <input type="checkbox" class="tags" name="php" id="php"
+           {% if app.request.query.get('php')
+            and app.request.query.get('php') == 'true'%}
+                checked="checked"
+            {% endif %}
+        />
+        <label for="php">php</label>
+    </span>
+    <span class="topOrSide">
+        <input type="checkbox" class="tags" name="mysql" id="mysql"
+           {% if app.request.query.get('mysql')
+               and app.request.query.get('mysql') == 'true'
+           %}
+                checked="checked"
+            {% endif %}
+        />
+        <label for="mysql">mysql</label>
+    </span>
+    <span class="topOrSide">
+        <input type="checkbox" class="tags" name="linux" id="linux"
+           {% if app.request.query.get('linux')
+               and app.request.query.get('linux') == 'true'
+           %}
+                checked="checked"
+            {% endif %}
+        />
+        <label for="linux">linux</label>
+    </span>
+    <span class="topOrSide">
+        <input type="checkbox" class="tags" name="python" id="python"
+           {% if app.request.query.get('python')
+               and app.request.query.get('python') == 'true'
+           %}
+                checked="checked"
+            {% endif %}
+        />
+        <label for="python">python</label>
+    </span>
+</div>

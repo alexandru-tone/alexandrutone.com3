@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Alexandru Tone - Tutorials{% endblock %}
+{% block page_keywords%}web, applications, web applications, web designer, web developer, tutorials{% endblock %}
+{% block page_description %}Tutorials{% endblock %}
+{% block body %}
+    {{ parent() }}
+    <div ng-app="myApp" ng-controller="myCtrl" class="jumbotron">
+        <h3>Welcome to our <span  style="color: #FF8C00">new</span> vast array of web tutorials!</h3>
+        <h3><span class="zf-green">PHP</span> is a server-side scripting language invented in 1995 by Rasmus Lerdorf and officially called "Personal Home Page.</h3>
+    </div>
+    {% for tutorial in tutorials %}
+        <div class="jumbotron">
+            {{ tutorial.title }}
+        </div>
+    {% endfor %}
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        var app = angular.module('myApp', []).config(function($interpolateProvider){
+            $interpolateProvider.startSymbol('{[{').endSymbol('}]}');
+        });
+        app.controller('myCtrl', function($scope) {
+            $scope.firstName= "John";
+            $scope.lastName= "Doe";
+        });
+    </script>
+{% endblock %}
